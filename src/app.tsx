@@ -1,7 +1,6 @@
 import { Hono } from 'hono';
 import { loadConfig, type RigConfig } from './config.js';
 import { lane } from './lane.js';
-import { readNight } from './digest/read.js';
 import { readStatus } from './status.js';
 import { readNight } from './digest/read.js';
 import { sortRows } from './digest/sort.js';

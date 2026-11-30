@@ -1,13 +1,10 @@
+import { sortRows } from '../digest/sort.js';
 import type { DigestRow } from '../digest/types.js';
 
 const DASH = '—';
 
-function byJob(a: DigestRow, b: DigestRow): number {
-  return a.job < b.job ? -1 : a.job > b.job ? 1 : 0;
-}
-
 export function DigestPage({ night, rows, badLines }: { night: string; rows: DigestRow[]; badLines: number }) {
-  const sorted = [...rows].sort(byJob);
+  const sorted = sortRows(rows); // same order as /api/digest (ADR 0001)
   return (
     <>
       <h1>digest {night}</h1>
