@@ -15,7 +15,8 @@ in a shell this agent can run.
    One issue per unit of work.
 3. **Stop and show the table to the human.** Publish nothing until they approve it.
 4. Ask the human what every issue here must carry (fields, labels, wording), unless it is
-   already written down in this session or in the repo.
+   already written down in this session or in the repo. It is written down below, under
+   "What every issue carries"; ask only if this plan needs something it doesn't cover.
 5. Create each issue in dependency order, so blocked-by can cite real numbers:
 
    ```sh
@@ -29,6 +30,45 @@ Closing one, with the closing comment from AGENTS.md:
 ```sh
 gh issue close <n> -c "<closing comment>"
 ```
+
+## What every issue carries
+
+Approved by the lane's human on 2026-11-30 (plan morning-digest). Change it only with their yes.
+
+- **First line, exactly:** `Source: plan.md § <n>`, where `<n>` is the plan's section number as
+  written (`1`, `2a`). The reviewer sorts issues by this line.
+- **Label:** `plan:<plan>`, the `plan:` value from `plan.md`'s frontmatter (e.g.
+  `plan:morning-digest`). Create the label first if it doesn't exist.
+- **Sections, in order:** `## Scope`, `## Done when` (the plan's own wording, checkable),
+  `## Blocked by` (real issue numbers, or `—`; say when an issue can start before its blocker is
+  merged but can't be done until it is), `## Worker` (suggested model: strongest for logic,
+  cheaper for views and tests, or "harness + human" for steps that need the human).
+
+Template:
+
+```md
+Source: plan.md § <n>
+
+## Scope
+<what to change, which files, the plan's constraints>
+
+## Done when
+<the plan's done condition>
+
+## Blocked by
+<#n, or —>
+
+## Worker
+<model suggestion>
+```
+
+### Steps that wait on someone else
+
+A step whose "Done when" depends on a person outside the lane (a reviewer's look, an approval) is
+its own issue, and it stays **open** after the harness has done its part. Comment what it waits
+on, and close it only once that person has acted. Sending a link is not the same as it being
+reviewed. Anything that must follow the review (e.g. the preview clean-up, ADR 0003) is blocked by
+that issue.
 
 ## No `gh`
 
